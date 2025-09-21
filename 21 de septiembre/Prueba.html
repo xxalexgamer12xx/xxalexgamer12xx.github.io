@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feliz 21 de Septiembre 💛</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Quicksand', sans-serif;
+      color: #fff;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: black;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Pantallas negras con fotos */
+    .photo-screen {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: black;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 200;
+      transition: opacity 1s ease-in-out;
+    }
+    .photo-screen.active {
+      display: flex;
+    }
+    .photo-screen img {
+      max-width: 320px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      box-shadow: 0 0 20px rgba(255,255,255,0.7);
+    }
+    .photo-screen p {
+      font-family: 'Lobster', cursive;
+      font-size: 1.8em;
+      margin-bottom: 20px;
+    }
+    .photo-screen button {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 12px;
+      background: #E74C3C;
+      color: white;
+      font-size: 18px;
+      font-family: 'Quicksand', sans-serif;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .photo-screen button:hover {
+      background: #C0392B;
+    }
+
+    /* Pantalla principal */
+    #main-content {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url("img/no.png");
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1.5s ease-in-out;
+    }
+    #main-content.visible {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .message {
+      text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.95);
+      animation: fadeIn 2s ease-in-out;
+      z-index: 20;
+      max-width: 80%;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 15px;
+    }
+    h1 {
+      font-family: 'Lobster', cursive;
+      font-size: clamp(3em, 10vw, 5em);
+      color: #FFD700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    h1 .flower-icon {
+      height: 1em;
+      width: auto;
+    }
+    p {
+      font-family: 'Quicksand', sans-serif;
+      font-size: clamp(1.5em, 5vw, 2.2em);
+    }
+
+    /* Flores cayendo */
+    .flower {
+      position: absolute;
+      top: -100px;
+      animation: fall linear infinite;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .flower img {
+      width: 40px;
+      height: auto;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 0.8; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Pantallas negras -->
+  <div class="photo-screen active" id="screen1">
+    <button onclick="nextScreen(1)">Presióname</button>
+  </div>
+  <div class="photo-screen" id="screen2">
+    <img src="img/1.jpeg" alt="Foto 1">
+    <p>Desde que estás en mi vida, todo tiene más sentido ✨</p>
+    <button onclick="nextScreen(2)">Presióname</button>
+  </div>
+  <div class="photo-screen" id="screen3">
+    <img src="img/2.jpeg" alt="Foto 2">
+    <p>Me haces creer que el amor es de verdad 💫</p>
+    <button onclick="nextScreen(3)">Presióname de nuevo</button>
+  </div>
+  <div class="photo-screen" id="screen4">
+    <img src="img/3.jpeg" alt="Foto 3">
+    <p>Eres esa casualidad bonita que se volvió mi mejor historia 🌸</p>
+    <button onclick="nextScreen(4)">Presiona aquí</button>
+  </div>
+  <div class="photo-screen" id="screen5">
+    <img src="img/4.jpeg" alt="Foto 4">
+    <p>Si me preguntan qué es la felicidad, pienso en ti y en nosotros 🌹</p>
+    <button onclick="nextScreen(5)">Presióname</button>
+  </div>
+  <div class="photo-screen" id="screen6">
+    <img src="img/5.jpeg" alt="Foto 5">
+    <p>Contigo quiero seguir viviendo miles de momentos hermosos 💕</p>
+    <button onclick="nextScreen(6)">Ir a la sorpresa final</button>
+  </div>
+
+  <!-- Pantalla principal -->
+  <div id="main-content">
+    <div class="message">
+      <h1>
+        <img src="img/flor_amarilla.png" alt="Flor" class="flower-icon">
+        Feliz 21 de Septiembre
+        <img src="img/flor_amarilla.png" alt="Flor" class="flower-icon">
+      </h1>
+      <p>Para el amor que florece en mi alma cada día.<br>
+      Que estas flores amarillas sean un recordatorio de lo mucho que te amo.</p>
+    </div>
+  </div>
+
+  <audio id="background-music" loop>
+    <source src="img/flores.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const mainContent = document.getElementById('main-content');
+    const backgroundMusic = document.getElementById('background-music');
+
+    function nextScreen(num) {
+      document.getElementById("screen" + num).classList.remove("active");
+      if (num < 6) {
+        document.getElementById("screen" + (num+1)).classList.add("active");
+      } else {
+        // Mostrar la pantalla principal con música
+        mainContent.classList.add('visible');
+        backgroundMusic.volume = 0.6;
+        backgroundMusic.play().catch(()=>{});
+        initFlowers();
+      }
+    }
+
+    // Animación de flores
+    let flowerInterval;
+    function createFlower() {
+      const flower = document.createElement('div');
+      flower.classList.add('flower');
+      const flowerImg = document.createElement('img');
+      flowerImg.src = 'img/flor_amarilla.png';
+      flower.appendChild(flowerImg);
+      flower.style.left = `${Math.random() * 100}vw`;
+      flower.style.animationDuration = `${Math.random() * 3 + 4}s`;
+      document.body.appendChild(flower);
+      flower.addEventListener('animationend', () => flower.remove());
+    }
+    function initFlowers() {
+      flowerInterval = setInterval(createFlower, 300);
+    }
+  </script>
+</body>
+</html>
+
